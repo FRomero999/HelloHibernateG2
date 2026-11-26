@@ -2,30 +2,50 @@ package org.example.models;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-/**
- * Entidad que representa un equipo del inventario.
- * <p>
- * Los métodos de acceso (getters y setters) se generan automáticamente
- * mediante la anotación {@link lombok.Data} de Lombok.
- * </p>
- */
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 @Entity
-@Table(name="Equipo")
+@Table(name = "Equipo")
 public class Equipo {
-
-    /** Identificador único del equipo en la base de datos. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
 
-    /** Nombre descriptivo del equipo. */
+    @Column(name = "nombre")
     private String nombre;
 
-    /** Categoría a la que pertenece el equipo (por ejemplo, portátil o monitor). */
+    @Column(name = "categoria")
     private String categoria;
 
-    /** Indica si el equipo está disponible para su uso. */
+    @Column(name = "disponible")
     private Boolean disponible;
+
+    @OneToMany( mappedBy = "equipo")
+    private List<Compra> compras = new ArrayList<>();
+
+    public void addCompra(Compra compra){
+        compra.setEquipo(this);
+        this.compras.add(compra);
+    }
+
+    public void removeCompra(Compra compra){
+        compra.setEquipo(null);
+        this.compras.remove(compra);
+    }
+
+    @Override
+    public String toString() {
+        return "Equipo{" +
+                "id=" + id +
+                ", nombre='" + nombre + '\'' +
+                ", categoria='" + categoria + '\'' +
+                ", disponible=" + disponible +
+                '}';
+    }
 }

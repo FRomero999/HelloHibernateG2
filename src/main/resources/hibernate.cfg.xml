@@ -20,8 +20,11 @@
         <property name="hibernate.format_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">validate</property>
 
+        <property name="hibernate.current_session_context_class">thread</property>
+
         <!-- Entidades -->
         <mapping class="org.example.models.Equipo"/>
+        <mapping class="org.example.models.Compra"/>
 
     </session-factory>
 </hibernate-configuration>
