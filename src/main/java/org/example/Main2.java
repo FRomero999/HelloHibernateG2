@@ -28,5 +28,9 @@ public class Main2 {
 //        });
 //        SessionFactoryProvider.getSessionFactory().getCurrentSession().getTransaction().commit();
 
+        System.out.println( service.totalEquipo("pip") );
+
+        //service.HU1listEquipoAvailablesByCategory("   PIP  ").forEach(System.out::println);
+        service.HU2listEquipoContainsText("").forEach(System.out::println);
     }
 }
